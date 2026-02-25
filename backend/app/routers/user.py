@@ -70,7 +70,7 @@ async def register_user(request: Request, payload: UserRegisterIn) -> TokenOut:
     }
 
     await repo.create_user(doc)
-    return TokenOut(msg=TEXT["USER_CREATED"], token=token)
+    return TokenOut(message=TEXT["USER_CREATED"], token=token)
 
 
 @router.post("/user/login", response_model=TokenOut, status_code=status.HTTP_201_CREATED)
@@ -95,4 +95,4 @@ async def login_user(request: Request, payload: UserLoginIn) -> TokenOut:
     token = create_auth_token(email=email, secret=settings.jwt_secret)
     await repo.push_token(email=email, token=token)
 
-    return TokenOut(msg=TEXT["LOGIN_SUCCESSFUL"], token=token)
+    return TokenOut(message=TEXT["LOGIN_SUCCESSFUL"], token=token)
